@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Beiby Love ❤</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ff4d8d, #ff9bbf);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.card {
+    background: #fff;
+    width: 92%;
+    max-width: 400px;
+    border-radius: 22px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.25);
+    animation: fadeIn 1.5s ease;
+    position: relative;
+}
+
+h1 {
+    color: #ff2f76;
+    font-size: 26px;
+}
+
+.name {
+    font-size: 32px;
+    font-weight: bold;
+    color: #c9184a;
+    margin: 8px 0;
+}
+
+.date {
+    font-size: 14px;
+    color: #777;
+    margin-bottom: 15px;
+}
+
+.photos {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.photos img {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #ff4d8d;
+}
+
+p {
+    font-size: 15.5px;
+    color: #444;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+button {
+    background: #ff2f76;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 25px;
+    font-size: 15px;
+    cursor: pointer;
+    margin: 8px;
+}
+
+.music-control {
+    background: #6a040f;
+}
+
+.footer {
+    font-size: 14px;
+    margin-top: 12px;
+    color: #555;
+}
+
+/* Hearts */
+.heart {
+    position: absolute;
+    color: rgba(235, 10, 10, 0.9);
+    font-size: 22px;
+    animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(100vh); opacity: 1; }
+    to { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* Confetti */
+.confetti {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    top: -10px;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh) rotate(360deg); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="love.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+    <h1>Happy Birthday 🎉</h1>
+    <div class="name">Beiby Love ❤</div>
+    <div class="date">04 • 02 • 2026</div>
+
+    <div class="photos">
+        <img src="photo3.jpg" alt="Us">
+        <img src="photo2.jpg" alt="Her">
+        <img src="photo4.jpg" alt="Us">
+    </div>
+
+    <p id="specialText">
+        My love, today I celebrate you — your heart, your smile, your strength,
+        and the warmth you bring into my life.
+    </p>
+
+    <p>
+        May this new year bless you with happiness, peace, success,
+        and endless love. I am so grateful to walk this journey with you.
+    </p>
+
+    <button onclick="startSurprise()">Tap for Love 💖</button>
+    <button class="music-control" onclick="toggleMusic()">Play / Pause 🎶</button>
+
+    <div class="footer">Forever yours ❤</div>
+</div>
+
+<script>
+const music = document.getElementById("bgMusic");
+let musicPlaying = false;
+
+/* Fade-in music */
+function fadeInMusic() {
+    music.volume = 0;
+    music.play();
+    let vol = 0;
+    const fade = setInterval(() => {
+        if (vol < 0.8) {
+            vol += 0.02;
+            music.volume = vol;
+        } else {
+            clearInterval(fade);
+        }
+    }, 150);
+}
+
+function toggleMusic() {
+    if (musicPlaying) {
+        music.pause();
+    } else {
+        fadeInMusic();
+    }
+    musicPlaying = !musicPlaying;
+}
+
+/* Surprise animation */
+function startSurprise() {
+    fadeInMusic();
+    musicPlaying = true;
+
+    const heartInterval = setInterval(createHeart, 80);
+    const confettiInterval = setInterval(createConfetti, 60);
+
+    setTimeout(() => {
+        clearInterval(heartInterval);
+        clearInterval(confettiInterval);
+    }, 6000);
+
+    alert("Happy Birthday my love ❤\nYou are my happiness, Sauda.");
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+}
+
+function createConfetti() {
+    const conf = document.createElement("div");
+    conf.className = "confetti";
+    conf.style.left = Math.random() * 100 + "vw";
+    conf.style.background = `hsl(${Math.random() * 360},100%,50%)`;
+    conf.style.animationDuration = (3 + Math.random() * 3) + "s";
+    document.body.appendChild(conf);
+    setTimeout(() => conf.remove(), 6000);
+}
+
+/* Special birthday message – February = month 1 */
+const today = new Date();
+if (today.getDate() === 4 && today.getMonth() === 1) {
+    document.getElementById("specialText").innerHTML =
+        "🎂 Today is YOUR day, my queen. May your heart be as full as the love I have for you.";
+}
+</script>
+
+</body>
+</html>
